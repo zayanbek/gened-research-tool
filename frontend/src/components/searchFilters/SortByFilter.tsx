@@ -1,6 +1,6 @@
 import "./SearchFilters.css";
 
-type SortBy = "subject" | "number" | "level" | "title" | "gpa";
+type SortBy = "subject" | "number" | "title" | "gpa";
 
 type SortByFilterProps = {
   sortBy: SortBy;
@@ -25,7 +25,6 @@ export default function SortByFilter({
       >
         <option value="subject">Subject</option>
         <option value="number">Course Number</option>
-        <option value="level">Level</option>
         <option value="title">Course Title</option>
         <option value="gpa">Average GPA</option>
       </select>
