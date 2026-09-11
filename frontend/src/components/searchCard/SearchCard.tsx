@@ -27,7 +27,7 @@ export default function SearchCard() {
     title: "",
     genEdCodes: [],
     offered: true,
-    sortBy: "title",
+    sortBy: "number",
     sortDirection: "asc",
   });
 
