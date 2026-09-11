@@ -27,7 +27,7 @@ export default function SearchResults() {
     title: "",
     genEdCodes: [],
     offered: true,
-    sortBy: "title",
+    sortBy: "number",
     sortDirection: "asc",
   };
 
@@ -62,7 +62,7 @@ export default function SearchResults() {
       title: "",
       genEdCodes: [],
       offered: true,
-      sortBy: "title",
+      sortBy: "number",
       sortDirection: "asc",
     });
   }
