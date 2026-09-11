@@ -232,7 +232,7 @@ public class CourseService {
             case "gpa" -> "averageGpa";
             case "offered" -> "wasOffered";
 //          case "level" -> "level";
-            
+
             default -> "number";
         };
 
