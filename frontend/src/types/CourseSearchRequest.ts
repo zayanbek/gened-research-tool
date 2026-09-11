@@ -7,6 +7,6 @@ export interface CourseSearchRequest {
   title: string;
   genEdCodes: string[];
   offered: boolean;
-  sortBy: "subject" | "number" | "title" | "gpa" | "level";
+  sortBy: "subject" | "number" | "title" | "gpa";
   sortDirection: "asc" | "desc";
 }
