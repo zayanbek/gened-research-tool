@@ -18,6 +18,7 @@ import jakarta.persistence.criteria.Join;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
@@ -60,6 +61,24 @@ public class CourseService {
                 getSortedTeacherInformation(course)
         );
 
+    }
+
+    public List<CourseSearchResultDto> getCourses(List<Integer> ids) {
+         if (ids == null || ids.isEmpty()) return List.of();
+
+         List<DistinctCourse> courses = distinctCourseRepository.findAllById(ids);
+
+         Map<Integer, DistinctCourse> coursesById = courses.stream()
+                 .collect(Collectors.toMap(
+                         DistinctCourse::getId,
+                         course -> course
+                 ));
+
+         return ids.stream()
+                 .map(coursesById::get)
+                 .filter(Objects::nonNull)
+                 .map(this::toCourseSearchDto)
+                 .toList();
     }
 
     private List<GpaHistoryDto> getSortedGpaHistory(DistinctCourse course) {
