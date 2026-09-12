@@ -50,3 +50,19 @@ export async function getCourseDescription(id: number | null) {
 
   return response.json();
 }
+
+export async function getFavoritedCourses(ids: number[]) {
+  const params = new URLSearchParams();
+
+  params.append("ids", ids.join(","));
+
+  const response = await fetch(
+    `http://localhost:8080/courses/lookup?${params.toString()}`,
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to get favorited courses");
+  }
+
+  return response.json();
+}
