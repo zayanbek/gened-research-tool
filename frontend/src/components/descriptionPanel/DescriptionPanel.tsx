@@ -50,11 +50,15 @@ export default function DescriptionPanel({
 
   return (
     <aside className="course-description-panel">
-      {/* <button className="course-description-panel__close" onClick={onClose}>
-        ×
-      </button> */}
+      <label className="description-panel__subject-code">
+        {course !== null
+          ? `${course.subject} ${course.number}`
+          : "Subject Code"}
+      </label>
 
-      <h2 className="course-description-panel-title">{"Description"}</h2>
+      <h2 className="descripton-panel__title">
+        {course !== null ? `${course.title}` : "Course Title"}
+      </h2>
 
       {loading ? (
         <p>Loading...</p>
