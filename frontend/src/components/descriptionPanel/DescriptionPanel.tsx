@@ -54,7 +54,7 @@ export default function DescriptionPanel({
         ×
       </button> */}
 
-      <h2 className="course-description-panel-title">Description</h2>
+      <h2 className="course-description-panel-title">{"Description"}</h2>
 
       {loading ? (
         <p>Loading...</p>
