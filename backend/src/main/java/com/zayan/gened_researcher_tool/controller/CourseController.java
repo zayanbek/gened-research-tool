@@ -47,10 +47,19 @@ public class CourseController {
         );
     }
 
+    @GetMapping("/lookup")
+    public List<CourseSearchResultDto> getCourses(
+            @RequestParam List<Integer> ids
+    ) {
+        return courseService.getCourses(ids);
+    }
+
     @GetMapping("/{id}")
     public CourseDescriptionResultDto getCourseDescription(
             @PathVariable Integer id
     ) {
         return courseService.getCourse(id);
     }
+
+
 }
