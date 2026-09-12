@@ -66,3 +66,29 @@
 
   font-size: 0.85rem;
 }
+
+.header__to-favorites {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 12px;
+
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition:
+    background-color 0.2s ease,
+    filter 0.2s ease,
+    transform 0.2s ease;
+  cursor: pointer;
+
+  background: rgba(91, 141, 238, 0.12);
+  border: 1px solid rgba(91, 141, 238, 0.2);
+
+  color: var(--foreground);
+}
+
+.header__to-favorites:hover {
+  filter: brightness(1.1);
+  transform: scale(1.05);
+}
