@@ -6,6 +6,9 @@ import java.util.List;
 
 public class CourseDescriptionResultDto {
 
+    private String subject;
+    private Integer number;
+    private String title;
     private String description;
     private String creditHours;
     private String sectionInfo;
@@ -17,17 +20,10 @@ public class CourseDescriptionResultDto {
     public CourseDescriptionResultDto() {
     }
 
-    public CourseDescriptionResultDto(String description, String creditHours, String sectionInfo, String sectionTitle, String sectionCreditHours, List<GpaHistoryDto> gpaHistory, List<TeacherInformationDto> teacherInformation) {
-        this.description = description;
-        this.creditHours = creditHours;
-        this.sectionInfo = sectionInfo;
-        this.sectionTitle = sectionTitle;
-        this.sectionCreditHours = sectionCreditHours;
-        this.gpaHistory = gpaHistory;
-        this.teacherInformation = teacherInformation;
-    }
-
     public CourseDescriptionResultDto(DistinctCourse course, List<GpaHistoryDto> gpaHistory, List<TeacherInformationDto> teacherInformation) {
+        this.subject = course.getSubject();
+        this.number = course.getNumber();
+        this.title = course.getCourseTitle();
         this.description = course.getDescription();
         this.creditHours = course.getCreditHours();
         this.sectionInfo = course.getSectionInfo();
@@ -91,5 +87,29 @@ public class CourseDescriptionResultDto {
 
     public void setTeacherInformation(List<TeacherInformationDto> teacherInformation) {
         this.teacherInformation = teacherInformation;
+    }
+
+    public String getSubject() {
+        return subject;
+    }
+
+    public void setSubject(String subject) {
+        this.subject = subject;
+    }
+
+    public Integer getNumber() {
+        return number;
+    }
+
+    public void setNumber(Integer number) {
+        this.number = number;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
     }
 }
