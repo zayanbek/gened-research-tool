@@ -12,11 +12,16 @@
   overflow-y: auto;
 }
 
-.course-description-panel-title {
+.description-panel__subject-code {
   margin: 0 0 24px;
 
-  font-size: 1.3rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--secondary-foreground);
+}
+
+.descripton-panel__title {
+  margin: 0 0 24px;
 }
 
 .description-section label {
