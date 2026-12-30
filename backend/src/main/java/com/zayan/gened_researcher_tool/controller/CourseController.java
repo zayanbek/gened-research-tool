@@ -29,7 +29,7 @@ public class CourseController {
             @RequestParam(required = false) String title,
             @RequestParam(required = false) List<String> genEdCodes,
             @RequestParam(required = false) Boolean wasOffered,
-            @RequestParam(defaultValue = "courseTitle") String sortBy,
+            @RequestParam(defaultValue = "number") String sortBy,
             @RequestParam(defaultValue = "asc") String sortDirection
     ) {
         return courseService.searchCourses(new CourseSearchRequestDto(

@@ -246,7 +246,7 @@ public class CourseService {
 
         String field = switch (sortBy == null ? "" : sortBy.toLowerCase()) {
             case "subject" -> "subject";
-            // case "number" -> "number";
+            case "number" -> "number";
             case "title" -> "courseTitle";
             case "gpa" -> "averageGpa";
             case "offered" -> "wasOffered";
