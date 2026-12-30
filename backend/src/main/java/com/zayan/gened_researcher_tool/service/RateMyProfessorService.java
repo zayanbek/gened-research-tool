@@ -50,6 +50,8 @@ public class RateMyProfessorService {
      @Cacheable("rmp")
      public RateMyProfessorDto getProfessor(String instructorName) {
 
+          System.out.println("Calling RMP for " + instructorName);
+
           // input name should be in the format "last, first"
           String[] name = processName(instructorName);
           String instructorFirstName = name[0], instructorLastName = name[1];
