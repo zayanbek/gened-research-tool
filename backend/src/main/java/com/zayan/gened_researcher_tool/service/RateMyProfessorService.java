@@ -6,12 +6,14 @@ import jakarta.annotation.PostConstruct;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import tools.jackson.databind.JsonNode;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -22,7 +24,7 @@ public class RateMyProfessorService {
 
      // private static final String SCHOOL_NAME = "University of Illinois Urbana-Champaign";
 
-     private RestClient restClient = RestClient.create();
+     private final RestClient restClient = createRestClient();
 
      private String schoolId, teacherQuery, schoolQuery;
 
@@ -182,6 +184,14 @@ public class RateMyProfessorService {
           headers.set("Accept-Language", "en-US,en;q=0.5");
 
           return headers;
+     }
+
+
+     private static RestClient createRestClient() {
+          SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+          factory.setConnectTimeout(Duration.ofSeconds(2));
+          factory.setReadTimeout(Duration.ofSeconds(3));
+          return RestClient.builder().requestFactory(factory).build();
      }
 
 }

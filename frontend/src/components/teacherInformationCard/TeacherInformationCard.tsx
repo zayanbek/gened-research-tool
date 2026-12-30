@@ -82,7 +82,7 @@ export default function TeacherInformationCard({
             </div>
           </div>
 
-          {rmp.link && (
+          {rmp.link && rmp.link !== "-1" && (
             <a
               href={rmp.link}
               target="_blank"

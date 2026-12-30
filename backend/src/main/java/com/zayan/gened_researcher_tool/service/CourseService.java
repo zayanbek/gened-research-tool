@@ -9,10 +9,15 @@ import com.zayan.gened_researcher_tool.entity.CourseGenEd;
 import com.zayan.gened_researcher_tool.entity.Instructor;
 import com.zayan.gened_researcher_tool.exception.CourseNotFoundException;
 import com.zayan.gened_researcher_tool.repository.DistinctCourseRepository;
+import com.zayan.gened_researcher_tool.exception.InvalidTeacherNameException;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClientException;
 
 import jakarta.persistence.criteria.Join;
 
@@ -22,11 +27,15 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+
+
+
 @Service
 public class CourseService {
     
     private final DistinctCourseRepository distinctCourseRepository;
     private final RateMyProfessorService rateMyProfessorService;
+    private static final Logger log = LoggerFactory.getLogger(CourseService.class);
 
     public CourseService(DistinctCourseRepository distinctCourseRepository, RateMyProfessorService rateMyProfessorService) {
         this.distinctCourseRepository = distinctCourseRepository;
@@ -126,7 +135,7 @@ public class CourseService {
                                 i.getName(),
                                 i.getTimesExcellent(),
                                 i.getTimesOutstanding(),
-                                rateMyProfessorService.getProfessor(i.getName())
+                                getRatingOrEmpty(i.getName())
                         ),
                         (a, b) -> a
                 ))
@@ -261,6 +270,15 @@ public class CourseService {
                         : Sort.Direction.ASC;
 
         return Sort.by(direction, field);
+    }
+
+    private RateMyProfessorDto getRatingOrEmpty(String instructorName) {
+        try {
+            return rateMyProfessorService.getProfessor(instructorName);
+        } catch (RestClientException | InvalidTeacherNameException e) {
+            log.warn("Could not load rating for {}: {}", instructorName, e.getMessage());
+            return RateMyProfessorDto.empty(instructorName);
+        }
     }
 
 
