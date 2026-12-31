@@ -1,8 +1,7 @@
 import type { CourseSearchRequest } from "../types/CourseSearchRequest";
 import type { RateMyProfessorDto } from "../types/RateMyProfessorDto";
 
-export const API_URL =
-  import.meta.env.VITE_API_URL ?? "http://localhost:8080";
+export const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
 
 export async function searchCourses(filters: CourseSearchRequest) {
   const params = new URLSearchParams();
