@@ -134,8 +134,7 @@ public class CourseService {
                         i -> new TeacherInformationDto(
                                 i.getName(),
                                 i.getTimesExcellent(),
-                                i.getTimesOutstanding(),
-                                getRatingOrEmpty(i.getName())
+                                i.getTimesOutstanding()
                         ),
                         (a, b) -> a
                 ))
