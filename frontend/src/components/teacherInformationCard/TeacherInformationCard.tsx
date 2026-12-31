@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import { getProfessorRating } from "../../api/courses";
+import type { RateMyProfessorDto } from "../../types/RateMyProfessorDto";
 import type { TeacherInformationDto } from "../../types/TeacherInformationDto";
 import "./TeacherInformationCard.css";
 
@@ -15,7 +17,29 @@ export default function TeacherInformationCard({
   teacher,
 }: TeacherInformationCardProps) {
   const [expanded, setExpanded] = useState(false);
-  const rmp = teacher.rateMyProfessor;
+  const [rmp, setRmp] = useState<RateMyProfessorDto | null>(null);
+  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+
+  async function loadRating() {
+    setStatus("loading");
+
+    try {
+      setRmp(await getProfessorRating(teacher.name));
+      setStatus("idle");
+    } catch (err) {
+      console.error(err);
+      setStatus("error");
+    }
+  }
+
+  function handleToggle() {
+    // Load once, on first open; reopening after an error tries again
+    if (!expanded && !rmp && status !== "loading") {
+      loadRating();
+    }
+
+    setExpanded(!expanded);
+  }
 
   return (
     <aside
@@ -25,7 +49,7 @@ export default function TeacherInformationCard({
     >
       <button
         className="teacher-information-card__header"
-        onClick={() => setExpanded((prev) => !prev)}
+        onClick={handleToggle}
       >
         <div className="teacher-information-card__title">
           <span className="teacher-information-card__chevron">
@@ -35,7 +59,7 @@ export default function TeacherInformationCard({
           <span>{teacher.name}</span>
         </div>
 
-        {rmp.avgRating != null && (
+        {rmp?.avgRating != null && (
           <span className="teacher-information-card__rating">
             ⭐ {rmp.avgRating === -1 ? "N/A" : rmp.avgRating.toFixed(1)}
           </span>
@@ -44,13 +68,16 @@ export default function TeacherInformationCard({
 
       {expanded && (
         <div className="teacher-information-card__details">
-          {rmp.numRatings != null && (
+          {status === "loading" && <p>Loading rating...</p>}
+          {status === "error" && <p>Rating unavailable right now.</p>}
+
+          {rmp?.numRatings != null && (
             <p>
               <strong>{formatValue(rmp.numRatings)}</strong> Ratings
             </p>
           )}
 
-          {rmp.wouldTakeAgainPercent != null && (
+          {rmp?.wouldTakeAgainPercent != null && (
             <p>
               <strong>
                 {rmp.wouldTakeAgainPercent !== -1
@@ -61,7 +88,7 @@ export default function TeacherInformationCard({
             </p>
           )}
 
-          {rmp.avgDifficulty != null && (
+          {rmp?.avgDifficulty != null && (
             <p>
               Difficulty:{" "}
               <strong>
@@ -82,7 +109,7 @@ export default function TeacherInformationCard({
             </div>
           </div>
 
-          {rmp.link && rmp.link !== "-1" && (
+          {rmp?.link && rmp.link !== "-1" && (
             <a
               href={rmp.link}
               target="_blank"
