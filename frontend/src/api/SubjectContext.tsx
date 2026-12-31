@@ -1,6 +1,6 @@
-// SubjectContext.tsx
-
 import { createContext, useContext, useEffect, useState } from "react";
+
+import { API_URL } from "./courses";
 
 import type { Subject } from "../types/Subject";
 
@@ -19,7 +19,7 @@ export function SubjectProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("http://localhost:8080/subjects")
+    fetch(`${API_URL}/subjects`)
       .then((r) => r.json())
       .then((data) => {
         setSubjects(data);

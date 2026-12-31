@@ -1,4 +1,8 @@
 import type { CourseSearchRequest } from "../types/CourseSearchRequest";
+import type { RateMyProfessorDto } from "../types/RateMyProfessorDto";
+
+export const API_URL =
+  import.meta.env.VITE_API_URL ?? "http://localhost:8080";
 
 export async function searchCourses(filters: CourseSearchRequest) {
   const params = new URLSearchParams();
@@ -19,8 +23,7 @@ export async function searchCourses(filters: CourseSearchRequest) {
 
   if (filters.title) params.append("title", filters.title.toString());
 
-  if (filters.offered !== undefined)
-    params.append("offered", filters.offered.toString());
+  if (filters.offered) params.append("wasOffered", "true");
 
   if (filters.sortBy !== undefined)
     params.append("sortBy", filters.sortBy.toString());
@@ -30,9 +33,7 @@ export async function searchCourses(filters: CourseSearchRequest) {
 
   filters.genEdCodes?.forEach((code) => params.append("genEdCodes", code));
 
-  const response = await fetch(
-    `http://localhost:8080/courses?${params.toString()}`,
-  );
+  const response = await fetch(`${API_URL}/courses?${params.toString()}`);
 
   if (!response.ok) {
     throw new Error("Search failed");
@@ -42,7 +43,7 @@ export async function searchCourses(filters: CourseSearchRequest) {
 }
 
 export async function getCourseDescription(id: number | null) {
-  const response = await fetch(`http://localhost:8080/courses/${id}`);
+  const response = await fetch(`${API_URL}/courses/${id}`);
 
   if (!response.ok) {
     throw new Error("Search failed");
@@ -57,11 +58,25 @@ export async function getFavoritedCourses(ids: number[]) {
   params.append("ids", ids.join(","));
 
   const response = await fetch(
-    `http://localhost:8080/courses/lookup?${params.toString()}`,
+    `${API_URL}/courses/lookup?${params.toString()}`,
   );
 
   if (!response.ok) {
     throw new Error("Failed to get favorited courses");
+  }
+
+  return response.json();
+}
+
+export async function getProfessorRating(
+  name: string,
+): Promise<RateMyProfessorDto> {
+  const response = await fetch(
+    `${API_URL}/rate-my-professor/professors/${encodeURIComponent(name)}`,
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to load rating");
   }
 
   return response.json();
